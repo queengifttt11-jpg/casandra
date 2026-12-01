@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,
+  initial-scale=1.0,
+  maximum-scale=1.0,
+  user-scalable=no,
+  viewport-fit=cover"
+>
+
+<title>alittlenotforyou</title>
+
+<!-- FONT -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+>
+
+
+<style>
+
+/* ==================================================
+   RESET
+================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+
+  margin:0;
+  padding:0;
+
+  overflow:hidden;
+
+  background:#000;
+}
+
+body{
+  font-family:
+    "Montserrat",
+    sans-serif;
+
+  color:#fff;
+
+  overscroll-behavior:none;
+}
+
+
+/* ==================================================
+   MAIN APP
+================================================== */
+
+.app{
+
+  width:100%;
+  height:100dvh;
+
+  min-height:100svh;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  background:#000;
+}
+
+
+.book{
+
+  position:relative;
+
+  width:100%;
+  height:100%;
+
+  max-width:600px;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(255,255,255,.045),
+      transparent 38%
+    ),
+
+    linear-gradient(
+      145deg,
+      #350408,
+      #610a11 50%,
+      #350408
+    );
+}
+
+
+/* ==================================================
+   PAGE
+================================================== */
+
+.page{
+
+  position:absolute;
+
+  pointer-events:none;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  display:none;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  padding:
+    max(25px,env(safe-area-inset-top))
+    18px
+    max(70px,env(safe-area-inset-bottom))
+    18px;
+
+  overflow:hidden;
+
+  opacity:0;
+}
+
+
+.page.active{
+
+  display:flex;
+
+  pointer-events:auto;
+
+  animation:
+    pageIn .5s ease forwards;
+}
+
+
+@keyframes pageIn{
+
+  from{
+
+    opacity:0;
+
+    transform:
+      scale(.97);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+      scale(1);
+
+  }
+
+}
+
+
+/* ==================================================
+   FONT
+================================================== */
+
+.script{
+
+  font-family:
+    "Great Vibes",
+    cursive;
+}
+
+
+/* ==================================================
+   SPARKLES
+================================================== */
+
+.sparkles span{
+
+  position:absolute;
+
+  color:#fff;
+
+  opacity:.7;
+
+  pointer-events:none;
+
+  animation:
+    sparkle 2.3s infinite alternate;
+}
+
+
+.sparkles span:nth-child(1){
+
+  left:9%;
+  top:14%;
+
+  font-size:14px;
+}
+
+
+.sparkles span:nth-child(2){
+
+  right:11%;
+  top:22%;
+
+  font-size:10px;
+
+  animation-delay:.5s;
+}
+
+
+.sparkles span:nth-child(3){
+
+  left:14%;
+  bottom:20%;
+
+  font-size:12px;
+
+  animation-delay:1s;
+}
+
+
+.sparkles span:nth-child(4){
+
+  right:12%;
+  bottom:14%;
+
+  font-size:9px;
+
+  animation-delay:1.5s;
+}
+
+
+@keyframes sparkle{
+
+  from{
+
+    opacity:.2;
+
+    transform:
+      scale(.7)
+      rotate(0deg);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+      scale(1.2)
+      rotate(20deg);
+
+  }
+
+}
+
+
+/* ==================================================
+   PAGE 1
+================================================== */
+
+.envelope-page{
+
+  text-align:center;
+
+  cursor:pointer;
+}
+
+
+.envelope-title{
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:
+    clamp(
+      42px,
+      12vw,
+      65px
+    );
+
+  line-height:1;
+
+  color:#f8eeee;
+
+  margin-bottom:
+    clamp(
+      25px,
+      7vw,
+      40px
+    );
+
+  text-shadow:
+    0 3px 10px
+    rgba(0,0,0,.55);
+}
+
+
+.my-envelope{
+
+  display:block;
+
+  width:
+    min(
+      72vw,
+      330px
+    );
+
+  max-width:330px;
+
+  height:auto;
+
+  margin:
+    0 auto 25px;
+
+  object-fit:contain;
+
+  user-select:none;
+
+  filter:
+    drop-shadow(
+      0 18px 18px
+      rgba(0,0,0,.55)
+    );
+
+  transition:
+    transform .2s ease;
+}
+
+
+.my-envelope.touching{
+
+  transform:
+    scale(.92);
+}
+
+
+.tap-text{
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:
+    clamp(
+      28px,
+      8vw,
+      42px
+    );
+
+  color:white;
+
+  animation:
+    tapPulse 1.5s infinite;
+
+  cursor:pointer;
+
+  text-align:center;
+}
+
+
+@keyframes tapPulse{
+
+  0%,
+  100%{
+
+    opacity:1;
+
+    transform:
+      translateY(0);
+
+  }
+
+  50%{
+
+    opacity:.5;
+
+    transform:
+      translateY(4px);
+
+  }
+
+}
+
+
+/* ==================================================
+   PAGE 2
+   OPEN ENVELOPE
+================================================== */
+
+#p2{
+
+  position:absolute;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255,255,255,.025),
+      transparent 45%
+    ),
+
+    #5b0710;
+
+  overflow:hidden;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+}
+
+
+/* ==================================================
+   BIRTHDAY / ANNIVERSARY CARD
+================================================== */
+
+#p2 .birthday-card{
+
+  position:relative;
+
+  width:100%;
+  height:100%;
+
+  max-width:540px;
+  max-height:540px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+}
+
+
+/* ==================================================
+   SUBTLE BACKGROUND
+================================================== */
+
+#p2 .birthday-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(255,255,255,.025),
+      transparent 2px
+    ),
+
+    radial-gradient(
+      circle at 82% 75%,
+      rgba(255,255,255,.02),
+      transparent 2px
+    );
+
+  pointer-events:none;
+}
+
+
+/* ==================================================
+   ENVELOPE IMAGE
+================================================== */
+
+#p2 .my-envelope-design{
+
+  position:absolute;
+
+  width:72%;
+
+  max-width:390px;
+
+  height:auto;
+
+  left:50%;
+
+  top:52%;
+
+  transform:
+    translate(-50%,-50%);
+
+  z-index:2;
+
+  display:block;
+
+  object-fit:contain;
+
+  pointer-events:none;
+
+  user-select:none;
+
+  filter:
+    drop-shadow(
+      0 14px 18px
+      rgba(0,0,0,.38)
+    );
+}
+
+
+/* ==================================================
+   PAGE 2 TEXT
+================================================== */
+
+#p2 .birthday-text{
+
+  position:absolute;
+
+  z-index:7;
+
+  top:24.5%;
+
+  left:50%;
+
+  width:53%;
+
+  transform:
+    translateX(-50%);
+
+  text-align:center;
+
+  color:#64151d;
+
+  pointer-events:none;
+}
+
+
+#p2 .tiny-heart{
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:18px;
+
+  line-height:1;
+
+  color:#a55d65;
+
+  margin-bottom:3px;
+}
+
+
+#p2 .birthday-text h1{
+
+  margin:0;
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:
+    clamp(
+      43px,
+      10vw,
+      67px
+    );
+
+  font-weight:400;
+
+  line-height:.78;
+
+  letter-spacing:-1px;
+
+  color:#64151d;
+
+  text-shadow:
+    0 1px 0
+    rgba(255,255,255,.8);
+}
+
+
+#p2 .ornament{
+
+  margin-top:12px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:14px;
+
+  line-height:1;
+
+  color:#a55d65;
+}
+
+
+#p2 .letter-name{
+
+  margin-top:7px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:15px;
+
+  letter-spacing:4px;
+
+  color:#64151d;
+}
+
+
+#p2 .letter-date{
+
+  margin-top:7px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:9px;
+
+  letter-spacing:2.5px;
+
+  color:#8c4d54;
+}
+
+
+/* ==================================================
+   SPARKLE PAGE 2
+================================================== */
+
+#p2::before{
+
+  content:"✦";
+
+  position:absolute;
+
+  top:12%;
+  left:7%;
+
+  color:#fff;
+
+  font-size:13px;
+
+  z-index:20;
+
+  opacity:.85;
+
+  pointer-events:none;
+}
+
+
+#p2::after{
+
+  content:"✧";
+
+  position:absolute;
+
+  top:17%;
+  right:8%;
+
+  color:#fff;
+
+  font-size:13px;
+
+  z-index:20;
+
+  opacity:.85;
+
+  pointer-events:none;
+}
+
+
+/* ==================================================
+   TAP FOR SURPRISE PAGE 2
+================================================== */
+
+#p2 .tap-text{
+
+  position:absolute;
+
+  z-index:20;
+
+  left:50%;
+
+  bottom:7%;
+
+  transform:
+    translateX(-50%);
+
+  color:#d8aeb1;
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:27px;
+
+  white-space:nowrap;
+
+  cursor:pointer;
+
+  animation:
+    softPulse 1.7s infinite;
+}
+
+
+@keyframes softPulse{
+
+  0%,
+  100%{
+
+    opacity:.55;
+
+  }
+
+  50%{
+
+    opacity:1;
+
+  }
+
+}
+
+
+/* ==================================================
+   PAGE 3
+================================================== */
+
+.heading{
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-weight:400;
+
+  font-size:
+    clamp(
+      46px,
+      13vw,
+      72px
+    );
+
+  text-align:center;
+
+  margin-bottom:40px;
+}
+
+
+.surprises{
+
+  width:100%;
+
+  max-width:390px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:8px;
+}
+
+
+.surprise{
+
+  border:0;
+
+  background:none;
+
+  color:#fff;
+
+  cursor:pointer;
+
+  text-align:center;
+}
+
+
+.iconbox{
+
+  width:100%;
+
+  aspect-ratio:1;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff,
+      #f0eded
+    );
+
+  border:
+    2px solid
+    rgba(255,255,255,.55);
+
+  border-radius:18px;
+
+  font-size:
+    clamp(
+      34px,
+      10vw,
+      55px
+    );
+
+  box-shadow:
+    0 10px 20px
+    rgba(0,0,0,.55);
+
+  transition:
+    transform .2s ease;
+}
+
+
+.surprise:active .iconbox{
+
+  transform:
+    scale(.9);
+}
+
+
+.surprise .label{
+
+  display:block;
+
+  margin-top:9px;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(
+      15px,
+      4.3vw,
+      22px
+    );
+
+  font-style:italic;
+
+  text-decoration:underline;
+}
+
+
+/* ==================================================
+   PAGE 4 - THE DAY
+================================================== */
+
+#p4{
+
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+
+  padding:10px 5px;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255,255,255,.035),
+      transparent 45%
+    ),
+    #5b0710;
+}
+
+
+/* ==================================================
+   CALENDAR CONTAINER
+================================================== */
+
+#p4 .calendar-photo{
+
+  position:relative;
+
+  width:380px !important;
+
+  max-width:380px !important;
+
+  height:auto;
+
+  margin:0 auto;
+
+  padding:0;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:transparent !important;
+
+  border:none !important;
+
+  box-shadow:none !important;
+
+}
+
+
+/* ==================================================
+   CALENDAR IMAGE
+================================================== */
+
+#p4 .calendar-photo img{
+
+  display:block;
+
+  width:380px !important;
+
+  max-width:380px !important;
+
+  height:auto !important;
+
+  max-height:64vh;
+
+  object-fit:contain;
+
+  object-position:center;
+
+  margin:0 auto;
+
+  padding:0 !important;
+
+  background:transparent !important;
+
+  border:none !important;
+
+  border-radius:0 !important;
+
+  box-shadow:none !important;
+
+  outline:none;
+
+  filter:
+    drop-shadow(
+      0 14px 22px
+      rgba(0,0,0,.35)
+    );
+
+  user-select:none;
+
+  pointer-events:none;
+}
+
+
+/* ==================================================
+   TEXT BAWAH
+================================================== */
+
+#p4 .sub{
+
+  position:relative;
+
+  z-index:5;
+
+  margin-top:14px;
+
+  text-align:center;
+
+  white-space:nowrap;
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:18px;
+
+  font-weight:500;
+
+  font-style:italic;
+
+  letter-spacing:.2px;
+
+  color:#f2d7d3;
+}
+
+
+#p4 .sub::before{
+
+  content:"♡";
+
+  margin-right:6px;
+
+  color:#d9a1a0;
+}
+
+
+#p4 .sub::after{
+
+  content:" ✦";
+
+  margin-left:6px;
+
+  color:#d9a1a0;
+}
+
+
+/* ==================================================
+   SPARKLE
+================================================== */
+
+#p4::before{
+
+  content:"✦";
+
+  position:absolute;
+
+  top:11%;
+
+  left:6%;
+
+  color:#fff;
+
+  font-size:13px;
+
+  opacity:.8;
+
+  pointer-events:none;
+
+}
+
+
+#p4::after{
+
+  content:"✧";
+
+  position:absolute;
+
+  top:17%;
+
+  right:7%;
+
+  color:#fff;
+
+  font-size:12px;
+
+  opacity:.7;
+
+  pointer-events:none;
+
+}
+
+
+/* ==================================================
+   PAGE 5 / PLAYLIST
+================================================== */
+
+.content-card{
+
+  width:
+    min(
+      90vw,
+      390px
+    );
+
+  max-height:75%;
+
+  overflow:auto;
+
+  background:#fff;
+
+  color:#4b0a10;
+
+  border-radius:20px;
+
+  padding:
+    25px
+    20px;
+
+  text-align:center;
+
+  box-shadow:
+    0 18px 35px
+    rgba(0,0,0,.6);
+
+  scrollbar-width:none;
+}
+
+.content-card::-webkit-scrollbar{
+  display:none;
+}
+
+
+.content-card h2{
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:
+    clamp(
+      48px,
+      13vw,
+      72px
+    );
+
+  font-weight:400;
+
+  margin-bottom:10px;
+}
+
+
+.content-card p{
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-size:
+    clamp(
+      17px,
+      4.5vw,
+      23px
+    );
+
+  line-height:1.35;
+
+  margin-bottom:12px;
+}
+
+
+audio{
+
+  width:100%;
+
+  margin-top:18px;
+}
+
+
+/* ==================================================
+   GIFT
+================================================== */
+
+.gift-big{
+
+  font-size:
+    clamp(
+      100px,
+      30vw,
+      165px
+    );
+
+  animation:
+    giftFloat 2s infinite ease-in-out;
+}
+
+
+@keyframes giftFloat{
+
+  50%{
+
+    transform:
+      translateY(-12px)
+      rotate(3deg);
+
+  }
+
+}
+
+
+/* ==================================================
+   FLOATING HEARTS
+================================================== */
+
+.heart{
+
+  position:absolute;
+
+  bottom:-30px;
+
+  z-index:200;
+
+  color:#ff5d68;
+
+  pointer-events:none;
+
+  animation:
+    heartRise linear forwards;
+}
+
+
+@keyframes heartRise{
+
+  to{
+
+    transform:
+      translateY(-115vh)
+      translateX(var(--drift))
+      rotate(360deg);
+
+    opacity:0;
+
+  }
+
+}
+
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+.nav{
+
+  position:absolute;
+
+  z-index:100;
+
+  bottom:
+    max(
+      16px,
+      env(safe-area-inset-bottom)
+    );
+
+  left:50%;
+
+  transform:
+    translateX(-50%);
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+
+.nav button{
+
+  width:36px;
+  height:36px;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.3);
+
+  background:
+    rgba(0,0,0,.4);
+
+  color:#fff;
+
+  font-size:20px;
+
+  cursor:pointer;
+}
+
+
+.dots{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:4px;
+}
+
+
+.dot{
+
+  width:5px;
+  height:5px;
+
+  border-radius:50%;
+
+  background:
+    rgba(255,255,255,.3);
+}
+
+
+.dot.active{
+
+  width:17px;
+
+  background:#fff;
+
+  border-radius:10px;
+}
+
+
+/* ==================================================
+   RESPONSIVE - HP KECIL
+================================================== */
+
+@media(max-width:380px){
+
+  .page{
+
+    padding-left:14px;
+
+    padding-right:14px;
+  }
+
+
+  /* PAGE 1 */
+
+  .envelope-title{
+
+    font-size:43px;
+
+    margin-bottom:25px;
+  }
+
+
+  .my-envelope{
+
+    width:70vw;
+
+    margin-bottom:20px;
+  }
+
+
+  /* PAGE 2 */
+
+  #p2 .my-envelope-design{
+
+    width:74%;
+
+  }
+
+
+  #p2 .birthday-text{
+
+    width:55%;
+
+    top:24%;
+
+  }
+
+
+  #p2 .birthday-text h1{
+
+    font-size:41px;
+
+  }
+
+
+  #p2 .letter-name{
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+  }
+
+
+  #p2 .letter-date{
+
+    font-size:8px;
+
+  }
+
+
+  #p2 .tap-text{
+
+    font-size:24px;
+
+    bottom:6%;
+
+  }
+
+
+  /* PAGE 3 */
+
+  .heading{
+
+    font-size:46px;
+
+    margin-bottom:28px;
+  }
+
+
+  .iconbox{
+
+    border-radius:13px;
+  }
+
+
+  .surprise .label{
+
+    font-size:14px;
+  }
+
+
+  /* CONTENT */
+
+  .content-card{
+
+    padding:
+      22px
+      17px;
+  }
+
+
+  /* PAGE 4 */
+
+  #p4{
+
+    padding:
+      5px
+      2px;
+  }
+
+
+  #p4 .calendar-photo{
+
+    width:350px !important;
+
+    max-width:350px !important;
+
+  }
+
+
+  #p4 .calendar-photo img{
+
+    width:350px !important;
+
+    max-width:350px !important;
+
+    max-height:61vh;
+
+  }
+
+
+  #p4 .sub{
+
+    margin-top:10px;
+
+    font-size:15px;
+
+  }
+
+}
+
+
+/* ==================================================
+   LAYAR PENDEK
+================================================== */
+
+@media(max-height:650px){
+
+  /* PAGE 1 */
+
+  .envelope-title{
+
+    margin-bottom:15px;
+  }
+
+
+  .my-envelope{
+
+    width:
+      min(
+        55vw,
+        250px
+      );
+
+    margin-bottom:15px;
+  }
+
+
+  .tap-text{
+
+    font-size:30px;
+  }
+
+
+  /* PAGE 2 */
+
+  #p2 .my-envelope-design{
+
+    width:63%;
+
+  }
+
+
+  #p2 .birthday-text{
+
+    top:23%;
+
+  }
+
+
+  #p2 .birthday-text h1{
+
+    font-size:50px;
+
+  }
+
+
+  #p2 .tap-text{
+
+    bottom:4%;
+
+  }
+
+
+  /* PAGE 3 */
+
+  .heading{
+
+    margin-bottom:20px;
+  }
+
+
+  /* PAGE 4 */
+
+  #p4 .calendar-photo{
+
+    width:330px !important;
+
+    max-width:330px !important;
+
+  }
+
+
+  #p4 .calendar-photo img{
+
+    width:330px !important;
+
+    max-width:330px !important;
+
+    max-height:54vh;
+
+  }
+
+
+  #p4 .sub{
+
+    margin-top:7px;
+
+    font-size:14px;
+
+  }
+
+}
+
+
+/* ==================================================
+   TABLET / DESKTOP
+================================================== */
+
+@media(min-width:601px){
+
+  #p2 .birthday-card{
+
+    max-width:540px;
+
+    max-height:540px;
+
+  }
+
+
+  #p2 .my-envelope-design{
+
+    width:72%;
+
+  }
+
+
+  #p4 .calendar-photo{
+
+    width:400px !important;
+
+    max-width:400px !important;
+
+  }
+
+
+  #p4 .calendar-photo img{
+
+    width:400px !important;
+
+    max-width:400px !important;
+
+  }
+
+}
+
+
+/* ==================================================
+   PAGE TERAKHIR - LONG TEXT
+================================================== */
+
+#p6 .content-card{
+
+  max-height:78%;
+
+  overflow-y:auto;
+
+  text-align:left;
+
+  padding:
+    25px
+    22px;
+
+}
+
+
+#p6 .content-card h2{
+
+  text-align:center;
+
+  margin-bottom:20px;
+}
+
+
+#p6 .content-card p{
+
+  text-align:left;
+
+  font-size:
+    clamp(
+      16px,
+      4.2vw,
+      21px
+    );
+
+  line-height:1.55;
+
+  margin-bottom:16px;
+}
+
+
+#p6 .content-card .center-text{
+
+  text-align:center;
+
+  margin-top:20px;
+}
+
+
+#p6 .content-card .final-love{
+
+  text-align:center;
+
+  font-family:
+    "Great Vibes",
+    cursive;
+
+  font-size:
+    clamp(
+      28px,
+      8vw,
+      42px
+    );
+
+  line-height:1.3;
+
+  margin-top:22px;
+
+  margin-bottom:5px;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<main
+  class="book"
+  id="book"
+>
+
+
+<!-- ==================================================
+     PAGE 1
+================================================== -->
+
+<section
+  class="page active envelope-page"
+  id="p1"
+>
+
+
+<div class="sparkles">
+
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+
+</div>
+
+
+<div class="envelope-title">
+
+Press The Envelope
+
+</div>
+
+
+<img
+  src="envelope.jpg"
+  id="myEnvelope"
+  class="my-envelope"
+  alt="Envelope"
+  role="button"
+  tabindex="0"
+  draggable="false"
+  onclick="openEnvelope(event)"
+>
+
+
+<div
+  class="tap-text"
+  onclick="openEnvelope(event)"
+  role="button"
+  tabindex="0"
+  onkeydown="if(event.key==='Enter' || event.key===' ') openEnvelope(event)"
+>
+  tap to start
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 2 - OPEN ENVELOPE
+================================================== -->
+
+<section
+  class="page"
+  id="p2"
+>
+
+
+<div class="birthday-card">
+
+
+<img
+  src="envelope.png"
+  class="my-envelope-design"
+  alt="Anniversary Envelope"
+  draggable="false"
+  onerror="this.onerror=null; this.src='envelope.jpg';"
+>
+
+
+<div class="birthday-text">
+
+
+
+
+
+</div>
+
+
+<div
+  class="tap-text"
+  onclick="go(3)"
+  style="
+    margin-top:18px;
+    cursor:pointer;
+  "
+>
+  Tap For Surprise
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 3
+================================================== -->
+
+<section
+  class="page"
+  id="p3"
+>
+
+
+<div class="sparkles">
+
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+
+</div>
+
+
+<h1 class="heading">
+
+Choose The Surprise
+
+</h1>
+
+
+<div class="surprises">
+
+
+
+<button
+  class="surprise"
+  onclick="go(4)"
+>
+
+<div class="iconbox">
+  📅
+</div>
+
+<span class="label">
+  The Day
+</span>
+
+</button>
+
+
+
+<button
+  class="surprise"
+  onclick="go(5)"
+>
+
+<div class="iconbox">
+  🎵
+</div>
+
+<span class="label">
+  Playlist
+</span>
+
+</button>
+
+
+
+<button
+  class="surprise"
+  onclick="go(6)"
+>
+
+<div class="iconbox">
+  🎁
+</div>
+
+<span class="label">
+  Gift
+</span>
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 4 - THE DAY
+================================================== -->
+
+<section
+  class="page"
+  id="p4"
+>
+
+
+<div class="calendar-photo">
+
+<img
+  src="kalender.png"
+  alt="Anniversary Memory"
+>
+
+</div>
+
+
+<div class="sub">
+
+the day we celebrate our love ✦
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 5 - PLAYLIST
+================================================== -->
+
+<section
+  class="page"
+  id="p5"
+>
+
+
+<div class="content-card">
+
+
+<h2>
+
+Our Playlist
+
+</h2>
+
+
+<p>
+
+Put your favorite song here and let it play while reading this little surprise.
+
+</p>
+
+
+<audio
+  id="player"
+  controls
+>
+
+<source
+  src="music.mp3"
+  type="audio/mpeg"
+>
+
+</audio>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 6 - FINAL LONG MESSAGE
+================================================== -->
+
+<section
+  class="page"
+  id="p6"
+>
+
+
+<div class="content-card">
+
+
+<h2>
+  纪念日快乐 宝贝！
+</h2>
+
+
+<p>
+  Happy anniv sayangg!
+</p>
+
+
+<p>
+  makasi udah mau bertahan sampe hari ini, makasi karna udah jadi yg terbaik buat aku, makasi udah mau bertahan sama aku yg kadang sok sibuk inii, tapi kamu juga kadang gitu ko, ga nyangka kita masi bertahan sampai detik ini, dan i wish bisa bertahan sampai seterusnya yaa, makasi udah mau sabar, udah mau saling ngertiin, saling memaafkan pas kita mungkin lagi di tutupin ego masing², happy anniv sygq walaupun kita sempet lost contact, kalo ada yg apa² yg ganjel atau bikin kamu ngerasa gimana², langsung bilang aja yaa, karna aku gabakal tau kalo kamu ga bilang.
+</p>
+
+
+<p>
+  Dengan jarak kita yg ga gitu jauhh, tapi itu buat kita susah ketemu, yg awalnya kita malming bisa ketemu, dan sekarang malming malah buat kamu mikir yg ngga² tentang aku, kamu gaperlu khawatir, aku disini ga macem² ko, it's only u in my heart oke? aku liat cowo lain tu kaya kadal, so tenang aja. Apalagi ldr ini bikin semuanya jadi lebih susah ya, hal kecil aja bisa buat kita saling salah paham karena kita yg ga bisa langsung ketemu dan gabisa ngeliat langsung ekpresi satu sm lain, yg kadang cuma bisa di tebak dari chat.
+</p>
+
+
+<p>
+  Tapii yg perlu kamu tau, aku bangga banget sama kamu, sama pemikiran kamu yg dewasa, sama semua yg udah kamu lakuin buat aku, buat diri kamu sendiri, dan buat kita. Kamu berani ngambil keputusan yg sulit buat semuanya, bangga sama kerja keras kamu, dan kalo kita ga jodoh seperti yg kamu bilang, jangan buru² buat nikah yaa aku masih mau sama kamu, aku happy ko sm kamu, walaupun banyak ngedumelnya.
+</p>
+
+
+<p>
+  Harapan aku kedepannya kita bisa bareng² ngelewati hari² ini dengan saling sabar ya, aku harap kamu bisa sabar ngadepin tingkah aku yg mungkin masih kekanakan buat kamu yg mau serba simpel, mungkin kamu mau punya hubungan yg ga banyak dramanya. Tapi kalo ga gitu ga seru dongg, tar bosen kalo gaada gebrakannya, dan semoga kamu, aku, kita bisa bangun karir kita yg lebih baik lagi kedepannya, semoga kamu bisa cepet nemu ide² baru buat usaha yg mau kamu bangun ini ya, i wish salah satu diantara kita gaada yg saling ngekhianatin or something, i wish kita selalu bareng apapun kondisinya. I wish kedepannya makin banyak momen seru bareng kamu dan makin banyak sayangnya yaa, kita harus saling sayang, karna aku sayang kamu, pulangnya tetap ke aku ya?
+</p>
+
+
+<p>
+  Aku mau kita masih bareng buat anniv² selanjutnya.
+</p>
+
+
+<p class="center-text">
+  i miss you so much
+  <br>
+  我太想你了
+</p>
+
+
+<p class="center-text">
+  i love you more
+  <br>
+  我更爱你
+</p>
+
+
+<p>
+  Aku bakal nunggu waktu dimana aku bisa peluk kamu lagii selama yg aku mau, seerat yg aku mau, bisa qtime lagi, kangen bgt sm qamu.
+</p>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<div
+  class="nav"
+  id="nav"
+  style="display:none"
+>
+
+
+<button
+  type="button"
+  onclick="prev()"
+>
+  ‹
+</button>
+
+
+<div
+  class="dots"
+  id="dots"
+></div>
+
+
+<button
+  type="button"
+  onclick="next()"
+>
+  ›
+</button>
+
+
+</div>
+
+
+</main>
+
+</div>
+
+
+
+<!-- ==================================================
+     BACKGROUND MUSIC
+================================================== -->
+
+<audio
+  id="bgMusic"
+  loop
+  preload="auto"
+>
+
+<source
+  src="music.mp3"
+  type="audio/mpeg"
+>
+
+</audio>
+
+
+
+<script>
+
+/* ==================================================
+   PAGE SYSTEM
+================================================== */
+
+const totalPages = 6;
+
+let currentPage = 1;
+
+let musicStarted = false;
+
+
+const pages = [];
+
+for(
+  let i = 1;
+  i <= totalPages;
+  i++
+){
+
+  pages.push(
+    document.getElementById(
+      "p" + i
+    )
+  );
+
+}
+
+
+/* ==================================================
+   RENDER PAGE
+================================================== */
+
+function renderPage(){
+
+  pages.forEach(
+    (page,index)=>{
+
+      if(page){
+
+        page.classList.toggle(
+          "active",
+          index === currentPage - 1
+        );
+
+      }
+
+    }
+  );
+
+
+  const nav =
+    document.getElementById(
+      "nav"
+    );
+
+
+  nav.style.display =
+    currentPage === 1
+      ? "none"
+      : "flex";
+
+
+  const dots =
+    document.getElementById(
+      "dots"
+    );
+
+
+  dots.innerHTML = "";
+
+
+  for(
+    let i = 1;
+    i <= totalPages;
+    i++
+  ){
+
+    const dot =
+      document.createElement(
+        "span"
+      );
+
+
+    dot.className =
+      "dot" +
+      (
+        i === currentPage
+          ? " active"
+          : ""
+      );
+
+
+    dots.appendChild(dot);
+
+  }
+
+}
+
+
+/* ==================================================
+   CHANGE PAGE
+================================================== */
+
+function go(page){
+
+  if(
+    page < 1 ||
+    page > totalPages
+  ){
+
+    return;
+
+  }
+
+
+  currentPage = page;
+
+  renderPage();
+
+  createHearts();
+
+}
+
+
+/* ==================================================
+   NEXT
+================================================== */
+
+function next(){
+
+  if(
+    currentPage < totalPages
+  ){
+
+    go(
+      currentPage + 1
+    );
+
+  }
+
+}
+
+
+/* ==================================================
+   PREVIOUS
+================================================== */
+
+function prev(){
+
+  if(
+    currentPage > 1
+  ){
+
+    go(
+      currentPage - 1
+    );
+
+  }
+
+}
+
+
+/* ==================================================
+   START MUSIC
+================================================== */
+
+function startMusic(){
+
+  const music =
+    document.getElementById(
+      "bgMusic"
+    );
+
+
+  if(
+    musicStarted
+  ){
+
+    return;
+
+  }
+
+
+  musicStarted = true;
+
+  music.volume = 0.45;
+
+
+  const playPromise =
+    music.play();
+
+
+  if(
+    playPromise !== undefined
+  ){
+
+    playPromise
+      .then(
+        ()=>{
+
+          console.log(
+            "Music started"
+          );
+
+        }
+      )
+      .catch(
+        error=>{
+
+          console.log(
+            "Autoplay diblokir browser:",
+            error
+          );
+
+        }
+      );
+
+  }
+
+}
+
+
+/* ==================================================
+   ENVELOPE CLICK
+================================================== */
+
+let envelopeOpened = false;
+
+
+function openEnvelope(event){
+
+  if(event){
+
+    event.preventDefault();
+
+    event.stopPropagation();
+
+  }
+
+
+  if(envelopeOpened) return;
+
+  envelopeOpened = true;
+
+
+  const envelope =
+    document.getElementById(
+      "myEnvelope"
+    );
+
+
+  if(envelope){
+
+    envelope.classList.add(
+      "touching"
+    );
+
+  }
+
+
+  startMusic();
+
+  createHearts();
+
+
+  setTimeout(function(){
+
+    if(envelope){
+
+      envelope.classList.remove(
+        "touching"
+      );
+
+    }
+
+
+    go(2);
+
+  },350);
+
+}
+
+
+/* ==================================================
+   FLOATING HEARTS
+================================================== */
+
+function createHearts(){
+
+  const book =
+    document.getElementById(
+      "book"
+    );
+
+
+  for(
+    let i = 0;
+    i < 8;
+    i++
+  ){
+
+    setTimeout(
+      ()=>{
+
+        const heart =
+          document.createElement(
+            "div"
+          );
+
+
+        heart.className =
+          "heart";
+
+
+        heart.textContent =
+          Math.random() > .5
+            ? "♥"
+            : "♡";
+
+
+        heart.style.left =
+          (
+            Math.random() * 100
+          ) + "%";
+
+
+        heart.style.fontSize =
+          (
+            12 +
+            Math.random() * 18
+          ) + "px";
+
+
+        heart.style.setProperty(
+          "--drift",
+          (
+            (Math.random() - .5) * 130
+          ) + "px"
+        );
+
+
+        heart.style.animationDuration =
+          (
+            3 +
+            Math.random() * 2
+          ) + "s";
+
+
+        book.appendChild(
+          heart
+        );
+
+
+        setTimeout(
+          ()=>{
+
+            heart.remove();
+
+          },
+          6000
+        );
+
+
+      },
+      i * 120
+    );
+
+  }
+
+}
+
+
+/* ==================================================
+   SWIPE MOBILE
+================================================== */
+
+let startX = 0;
+
+let startY = 0;
+
+
+const book =
+  document.getElementById(
+    "book"
+  );
+
+
+book.addEventListener(
+  "touchstart",
+  function(e){
+
+    startX =
+      e.changedTouches[0]
+        .screenX;
+
+    startY =
+      e.changedTouches[0]
+        .screenY;
+
+  },
+  {
+    passive:true
+  }
+);
+
+
+book.addEventListener(
+  "touchend",
+  function(e){
+
+    const endX =
+      e.changedTouches[0]
+        .screenX;
+
+    const endY =
+      e.changedTouches[0]
+        .screenY;
+
+
+    const distanceX =
+      endX - startX;
+
+    const distanceY =
+      endY - startY;
+
+
+    if(
+      Math.abs(distanceX) > 50 &&
+      Math.abs(distanceX) >
+      Math.abs(distanceY)
+    ){
+
+      if(
+        distanceX < 0
+      ){
+
+        next();
+
+      }else{
+
+        prev();
+
+      }
+
+    }
+
+  },
+  {
+    passive:true
+  }
+);
+
+
+/* ==================================================
+   KEYBOARD
+================================================== */
+
+document.addEventListener(
+  "keydown",
+  function(e){
+
+    if(
+      e.key === "ArrowRight"
+    ){
+
+      next();
+
+    }
+
+
+    if(
+      e.key === "ArrowLeft"
+    ){
+
+      prev();
+
+    }
+
+  }
+);
+
+
+/* ==================================================
+   INIT
+================================================== */
+
+renderPage();
+
+
+/* ==================================================
+   FALLBACK PAGE 1
+================================================== */
+
+const page1 =
+  document.getElementById(
+    "p1"
+  );
+
+
+if(page1){
+
+  page1.addEventListener(
+    "click",
+    function(e){
+
+      const clickedEnvelope =
+        e.target.closest(
+          "#myEnvelope"
+        );
+
+
+      const clickedTap =
+        e.target.closest(
+          ".tap-text"
+        );
+
+
+      if(
+        clickedEnvelope ||
+        clickedTap
+      ){
+
+        openEnvelope(e);
+
+      }
+
+    }
+  );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
